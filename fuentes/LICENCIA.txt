@@ -1,0 +1,6 @@
+Fuentes descargadas de Google Fonts (subconjuntos latin y latin-ext).
+Las tres se distribuyen con la SIL Open Font License 1.1: https://openfontlicense.org
+
+Anton: Copyright 2020 The Anton Project Authors (https://github.com/googlefonts/AntonFont)
+Archivo: Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)
+Covered By Your Grace: Copyright 2010 Kimberly Geswein (kimberlygeswein.com)

@@ -1,0 +1,8 @@
+node_modules/
+material/
+resultados/
+.playwright-mcp/
+.arboles/
+*.blend1
+__pycache__/
+.claude/

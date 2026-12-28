@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Muestrario de clases base · FUEGO</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/base.css">
+  <style>
+    .muestra { padding: var(--e6) var(--margen) var(--e7); display: grid; gap: var(--e5); justify-items: start; }
+    .fila { display: flex; flex-wrap: wrap; gap: var(--e4); align-items: center; }
+    [data-imagenes] > span { width: 112px; }
+    .muestra > .zigzag, .muestra > .barras { justify-self: stretch; }
+  </style>
+</head>
+<body>
+  <main></main>
+  <template>
+    <h2></h2>
+    <h3>Confesión · Bs 65 · ¿CRWN'S? ¡AMÉN! ÑÁÉÍÓÚ</h3>
+    <p>Doble carne, doble queso, mermelada de tocino, tocino crujiente. Lectura en Archivo 400, <strong>600 para destacar</strong>.</p>
+    <p class="nota">Nota mínima en Archivo 500.</p>
+    <p class="pintada">¿Y la picante? Acompañala con un AMÉN · áéíóú ñ ¡!</p>
+    <div class="fila">
+      <button class="boton">Pedir drop</button>
+      <button class="boton boton--papel">Agregar</button>
+      <button class="boton" disabled>Agregar</button>
+    </div>
+    <div class="fila">
+      <button class="mas" aria-label="Agregar">+</button>
+      <button class="mas" aria-label="2 en el pedido">2</button>
+      <a class="enlace" href="#">Personalizar</a>
+    </div>
+    <div class="fila">
+      <span class="sticker">DROP 059<br>Apple Pie</span>
+      <span class="globo">¿Ya pediste, rey del drop?</span>
+    </div>
+    <div class="fila" data-imagenes></div>
+    <div class="fila">
+      <span class="garabato" style="--dibujo: url('../img/arte/corona.webp')" aria-hidden="true"></span>
+      <span class="garabato" style="--dibujo: url('../img/arte/sol.webp')" aria-hidden="true"></span>
+      <span class="garabato" style="--dibujo: url('../img/arte/flecha-derecha.webp')" aria-hidden="true"></span>
+    </div>
+    <div class="zigzag"></div>
+  </template>
+  <script type="module">
+    import { crearImagen } from './js/imagen.js';
+    const dibujo = new Image();
+    dibujo.onload = () => document.documentElement.classList.add('hay-rasgado');
+    dibujo.src = 'img/arte/rasgado.webp';
+    const plantilla = document.querySelector('template');
+    for (const fondo of ['noche', 'papel']) {
+      const zona = document.createElement('section');
+      zona.className = `muestra sobre-${fondo}`;
+      zona.append(plantilla.content.cloneNode(true));
+      zona.querySelector('h2').textContent = `Sobre ${fondo}`;
+      document.querySelector('main').append(zona);
+      if (fondo === 'noche') document.querySelector('main').insertAdjacentHTML('beforeend', '<div class="rasgado" aria-hidden="true"></div>');
+    }
+    document.querySelector('main').insertAdjacentHTML('beforeend', '<div class="rasgado rasgado--abajo" aria-hidden="true"></div><section class="muestra sobre-noche"><p>Fin del muestrario.</p></section>');
+    for (const fila of document.querySelectorAll('[data-imagenes]')) {
+      for (const producto of [{ nombre: 'Drop', foto: 'img/pintura/drop' }, { nombre: 'Gaseosas 500 ml' }, { nombre: 'Fugazzeta' }]) {
+        fila.append(crearImagen(producto));
+      }
+    }
+  </script>
+</body>
+</html>

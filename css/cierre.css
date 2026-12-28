@@ -1,0 +1,542 @@
+/* La sala, archivo de drops, pie, momentos vacíos y 404. */
+.sala-local {
+  position: relative;
+  overflow: hidden;
+  padding: var(--e7) var(--margen);
+}
+
+.sala-local__titulo {
+  position: relative;
+  z-index: 2;
+  display: inline-block;
+  margin-bottom: var(--e4);
+  font-family: var(--pintada);
+  font-size: 2.5rem;
+  line-height: 1.1;
+  color: var(--rojo);
+  transform: rotate(-3deg);
+  transform-origin: left center;
+}
+
+.sala-local__grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: var(--e5);
+  max-width: var(--ancho);
+}
+
+.sala-local__direccion-gigante {
+  font-family: var(--anton);
+  font-size: clamp(2rem, 9.2vw, 3.25rem);
+  line-height: 1.15;
+  color: var(--noche);
+  text-transform: uppercase;
+}
+
+.sala-local__renglon {
+  display: block;
+  /* Con texto grande el renglón envuelve y las palabras largas se partan:
+     nada queda recortado por el overflow:hidden de la sala. */
+  overflow-wrap: anywhere;
+}
+
+.sala-local__renglon--planta {
+  position: relative;
+  display: inline-block;
+  z-index: 1;
+}
+
+.sala-local__renglon .sala-local__garabato--circulo {
+  position: absolute;
+  /* El arte circulo.webp cruza las letras de una frase tan ancha: el óvalo va en CSS,
+     irregular como los demás trazos de marcador y sin tocar las otras líneas. */
+  inset: -4px -.3em -3px;
+  width: auto;
+  height: auto;
+  background: none;
+  border: 3px solid var(--rojo);
+  border-radius: .8em .55em .7em .6em / .6em .5em .55em .62em;
+  pointer-events: none;
+  z-index: -1;
+  -webkit-mask: none;
+  mask: none;
+}
+
+.sala-local__foto img {
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  display: block;
+}
+
+.sala-local__datos {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--e4);
+}
+
+/* Marca de lugar: va al lado de "PLANTA BAJA", a su altura, o clavada en la foto de la sala.
+   GSAP anima la caja, no los adornos. */
+.sala-local__pin {
+  position: relative;
+  display: inline-block;
+  width: .76em;
+  height: 1em;
+  margin-left: calc(.3em + 10px);
+  vertical-align: -.1em;
+}
+
+.sala-local__foto { position: relative; }
+.sala-local__foto .sala-local__pin {
+  position: absolute;
+  top: -.5em;
+  left: calc(50% - .38em);
+  margin: 0;
+  font-size: 3rem;
+}
+
+.sala-local__pin::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: .76em;
+  height: .76em;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, var(--papel) 0 .11em, #0000 .125em), var(--rojo);
+}
+
+.sala-local__pin::after {
+  content: '';
+  position: absolute;
+  top: .5em;
+  left: 50%;
+  transform: translateX(-50%);
+  border: .19em solid transparent;
+  border-top: .5em solid var(--rojo);
+  border-bottom: 0;
+}
+
+.sala-local__horario {
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.sala-local__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e4);
+}
+
+.sala-local__garabato {
+  position: absolute;
+  z-index: 1;
+  color: color-mix(in srgb, var(--garabato) 75%, var(--noche) 25%);
+  pointer-events: none;
+}
+
+.sala-local__garabato--sol {
+  top: 12px;
+  right: 8px;
+  width: 96px;
+  height: 96px;
+}
+
+.sala-local__garabato--flecha {
+  position: static;
+  flex: none;
+  width: 110px;
+  height: 72px;
+  /* La flecha-izquierda apunta abajo-izquierda de fábrica: 45° la dejan señalando
+     el botón "Cómo llegar", que está a su izquierda. El margen acerca la punta
+     visible a 8-16 px del botón (la caja rotada queda más ancha que el trazo). */
+  margin-left: -14px;
+  transform: rotate(45deg);
+}
+
+.sala-local__garabato--papa {
+  /* En celular la tira diagonal caería sobre el perezoso: fuera. */
+  display: none;
+}
+
+.sala-local__personajes {
+  width: 100%;
+  height: 110px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: 100%;
+  gap: var(--e2);
+}
+
+.sala-local__personaje {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+}
+
+/* Archivo de drops */
+.archivo {
+  padding-bottom: var(--e7);
+}
+
+.archivo__titulo {
+  padding: var(--e7) var(--margen) var(--e4);
+}
+
+.archivo__pista {
+  display: flex;
+  gap: var(--e4);
+  overflow-x: auto;
+  padding: var(--e2) var(--margen) var(--e4);
+  scroll-padding-inline: var(--margen);
+  scroll-snap-type: x proximity;
+}
+
+.archivo__pista::after {
+  content: '';
+  flex: none;
+  width: 1px;
+}
+
+.archivo__card {
+  position: relative;
+  flex: none;
+  width: 220px;
+  min-height: 280px;
+  padding: var(--e4);
+  border: 2px solid var(--papel);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e3);
+  scroll-snap-align: start;
+}
+
+.archivo__num {
+  align-self: flex-start;
+  font-family: var(--anton);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.archivo__media {
+  width: 160px;
+  height: 160px;
+  display: grid;
+  place-items: center;
+}
+
+.archivo__media .imagen,
+.archivo__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.archivo__num-gigante {
+  font-family: var(--anton);
+  font-size: 5.5rem;
+  line-height: 1;
+  color: var(--papel);
+}
+
+.archivo__nombre {
+  text-align: center;
+}
+
+.archivo__sello {
+  font-size: .875rem;
+  /* 6 px más de aire arriba y abajo: el texto no queda pegado a los dientes. */
+  padding: calc(var(--e2) + 6px) var(--e3);
+}
+
+.archivo__sello--en-sala {
+  background: var(--papel);
+  color: var(--noche);
+}
+
+.archivo__sello--termino {
+  background: var(--rojo);
+  color: var(--papel);
+}
+
+.archivo__card--proxima {
+  display: none;
+}
+
+.archivo__num-gigante--proxima,
+.archivo__llama {
+  color: color-mix(in srgb, var(--papel) 40%, transparent);
+}
+
+/* El 060 va escrito a mano, como un garabato, no como número impreso a medio hacer. */
+.archivo__num-gigante--proxima {
+  font-family: var(--pintada);
+}
+
+.archivo__proxima-texto {
+  color: color-mix(in srgb, var(--papel) 65%, transparent);
+  text-align: center;
+}
+
+.archivo__llama {
+  width: 48px;
+  height: 48px;
+}
+
+/* Pie */
+.pie {
+  position: relative;
+  padding: var(--e7) var(--margen) var(--e8);
+}
+
+.pie__sub {
+  font-size: .875rem;
+  font-weight: 500;
+  letter-spacing: .04em;
+  margin-bottom: var(--e2);
+}
+
+.pie__cierre {
+  font-family: var(--anton);
+  /* El texto mide 6,2 veces su letra: así llena justo el ancho útil. */
+  font-size: min(calc((100vw - 2 * var(--margen)) / 6.24), 205px);
+  line-height: 1;
+  color: var(--papel);
+  white-space: nowrap;
+  margin-bottom: var(--e5);
+}
+
+.pie__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--e3);
+  font-size: 1rem;
+}
+
+.pie__direccion {
+  /* La dirección es larga: que envuelva dentro del meta en vez de ensanchar la página. */
+  max-width: 100%;
+}
+
+.pie__privacidad p {
+  margin-top: var(--e2);
+  max-width: 48ch;
+  font-size: .9375rem;
+}
+
+.pie__credito {
+  font-size: .875rem;
+}
+
+.pie__rex {
+  position: absolute;
+  right: var(--margen);
+  bottom: var(--e4);
+  width: 48px;
+  height: 48px;
+}
+
+/* Momentos vacíos y 404 */
+.vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--e3);
+  padding: var(--e5);
+  text-align: center;
+}
+
+.vacio__rex {
+  width: 64px;
+  height: 64px;
+}
+
+.vacio__texto {
+  font-size: 1rem;
+}
+
+.error-404 {
+  min-height: 100svh;
+  padding: var(--e8) var(--margen);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e5);
+  text-align: center;
+}
+
+.error-404 h1 {
+  font-size: clamp(5rem, 20vw, 9.375rem);
+  line-height: 1;
+}
+
+@media (min-width: 900px) {
+  .sala-local {
+    padding: var(--e9) var(--margen);
+  }
+
+  .sala-local__titulo {
+    font-size: 4.5rem;
+  }
+
+  .sala-local__grid {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: stretch;
+    gap: var(--e7);
+  }
+
+  .sala-local__direccion-gigante {
+    font-size: clamp(2.75rem, 4.7vw, 4.375rem);
+  }
+
+  .sala-local__datos {
+    height: 100%;
+  }
+
+  .sala-local__horario {
+    font-size: 1.0625rem;
+  }
+
+  .sala-local__personajes {
+    display: flex;
+    align-items: flex-end;
+    width: 100%;
+    height: 240px;
+    margin-top: auto;
+  }
+
+  /* Alto fijo, ancho libre: la proporción del dibujo la ajusta personajes.css. */
+  .sala-local__personaje {
+    height: 200px;
+  }
+
+  .sala-local__garabato--sol {
+    top: 32px;
+    right: 32px;
+    width: 120px;
+    height: 120px;
+  }
+
+  .sala-local__garabato--flecha {
+    width: 132px;
+    height: 88px;
+  }
+
+  .sala-local__garabato--papa {
+    display: block;
+    bottom: 32px;
+    left: 24px;
+    width: 112px;
+    height: 112px;
+  }
+
+  .archivo__card--proxima {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid color-mix(in srgb, var(--papel) 40%, transparent);
+  }
+
+  .archivo {
+    padding-bottom: var(--e8);
+  }
+
+  .archivo__titulo {
+    padding: var(--e8) var(--margen) var(--e5);
+  }
+
+  /* Las 3 tarjetas llenan el ancho útil (tope --ancho) en columnas iguales de 24 px. */
+  .archivo__pista {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--e5);
+    max-width: calc(var(--ancho) + 2 * var(--margen));
+  }
+
+  .archivo__pista::after {
+    display: none;
+  }
+
+  .archivo__card {
+    width: auto;
+    min-height: 330px;
+  }
+
+  .archivo__media {
+    width: 190px;
+    height: 190px;
+  }
+
+  .pie {
+    padding: var(--e9) var(--margen);
+  }
+
+  .pie__meta {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--e5);
+    font-size: 1.0625rem;
+  }
+
+  .pie__rex {
+    width: 64px;
+    height: 64px;
+  }
+
+  .vacio {
+    padding: var(--e6);
+  }
+
+  .vacio__rex {
+    width: 88px;
+    height: 88px;
+  }
+
+  .vacio__texto {
+    font-size: 1.0625rem;
+  }
+}
+
+/* --- Animaciones del cierre (T12) --- */
+
+/* A26: cada letra es su propia caja para encenderse con transform; el espacio no se colapsa.
+   Son adornos aria-hidden: pointer-events none para que el transform no capture toques ajenos. */
+[data-pie-letra] {
+  display: inline-block;
+  white-space: pre;
+  pointer-events: none;
+}
+
+/* A24: el pin es adorno; su transform no debe capturar toques. */
+[data-sala-pin] {
+  pointer-events: none;
+}
+
+/* A25: el sello "Terminó" descansa inclinado, como pegado a mano, también sin animación. */
+[data-drop-estado="terminado"] [data-sello-archivo] {
+  transform: rotate(-6deg);
+}
+
+/* A25: la inclinación por arrastre no puede abrir scroll vertical dentro de la pista. */
+.archivo__pista {
+  overflow-y: hidden;
+}
+
+/* A27: overlay del apagón; pointer-events none para que todo debajo siga operando. */
+[data-apagon] {
+  position: fixed;
+  inset: 0;
+  background: var(--noche);
+  z-index: 9999;
+  pointer-events: none;
+}

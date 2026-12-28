@@ -1,0 +1,91 @@
+/* Personajes: tiras de cuadros en WebP, pausa fuera de pantalla y salto en sala. */
+
+/* :where no pesa: cada sección sigue decidiendo qué animales se ven a cada ancho. */
+:where([data-personaje]) {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+/* El hueco manda: el cuadro entra entero por ancho o por alto, sin deformarse. */
+[data-personaje] { container-type: size; }
+
+.sprite {
+  position: relative;
+  display: block;
+  width: min(100cqw, 100cqh * var(--r, .8));
+  height: auto;
+  max-width: none;
+  aspect-ratio: var(--cuadro-ratio, 4 / 5);
+  overflow: hidden;
+  flex: none;
+}
+
+.sprite__tira {
+  display: block;
+  width: calc(var(--cuadros, 1) * 100%);
+  height: 100%;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  will-change: transform;
+  animation: sprite-pasos var(--duracion, 1s) steps(var(--cuadros, 1)) infinite;
+  animation-delay: var(--desfase, 0s);
+  animation-play-state: var(--estado-anim, running);
+}
+
+@keyframes sprite-pasos {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+
+[data-personaje][data-pausado="true"] .sprite__tira,
+html[data-pestana-oculta="true"] .sprite__tira {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sprite__tira {
+    animation: none;
+    transform: translateX(0);
+  }
+}
+
+/* Salto de 300 ms al tocar un animal en la sala. */
+[data-personajes-sala] [data-personaje] {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sprite--salto {
+  animation: personaje-salto 300ms var(--salto, cubic-bezier(.34, 1.56, .64, 1));
+}
+
+@keyframes personaje-salto {
+  0%, 100% { transform: translateY(0); }
+  45% { transform: translateY(-18px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sprite--salto {
+    animation: none;
+  }
+}
+
+/* Globo de portada: js/personajes.js le da lugar y ancho según quién habla. */
+#portada .portada__globo {
+  bottom: auto;
+  width: max-content;
+  margin: 0;
+  padding: 6px 8px 7px;
+  line-height: 1.02;
+  overflow-wrap: normal;
+  text-align: center;
+  pointer-events: none;
+}
+
+@media (min-width: 1024px) {
+  #portada .portada__globo { padding: 10px 16px; }
+}
+
+.portada__flecha[data-tapada] { visibility: hidden; }

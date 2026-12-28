@@ -1,0 +1,15 @@
+{
+  "name": "fuego-burguers",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "servir": "node herramientas/servir.mjs",
+    "validar": "node herramientas/validar.mjs",
+    "logica": "node --test \"pruebas/logica/*.test.mjs\"",
+    "pantalla": "playwright test",
+    "verificar": "node herramientas/verificar.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
+  }
+}

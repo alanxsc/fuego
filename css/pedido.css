@@ -1,0 +1,414 @@
+/* Panel del pedido y barra fija. */
+html.pedido-abierto { overflow: hidden; }
+
+/* El título recibe el foco solo para que el lector lo anuncie: no se toca. */
+#pedido-titulo:focus { outline: none; }
+
+.barra-pedido {
+  position: fixed;
+  inset-inline: 0;
+  bottom: calc(var(--e4) + env(safe-area-inset-bottom));
+  z-index: 20;
+  width: min(480px, calc(100% - 32px));
+  height: 56px;
+  min-height: 56px;
+  margin-inline: auto;
+  padding-block: 0;
+  padding-inline: var(--e4);
+  border: 2px solid var(--noche);
+  font-size: clamp(1rem, 4.6vw, 1.25rem);
+  white-space: nowrap;
+}
+
+@media (min-width: 1024px) {
+  .barra-pedido {
+    inset-inline: auto 24px;
+    bottom: calc(24px + env(safe-area-inset-bottom));
+    width: 320px;
+    margin-inline: 0;
+  }
+}
+
+#pedido {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--papel);
+  color: var(--noche);
+  overflow: hidden;
+}
+
+#pedido[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+#pedido::backdrop {
+  background: rgba(10, 8, 8, .72);
+}
+
+@media (min-width: 900px) {
+  #pedido {
+    inset: 0 0 0 auto;
+    width: 520px;
+    border-left: 2px solid var(--noche);
+  }
+}
+
+.pedido-cabecera {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e3);
+  padding: calc(var(--e4) + env(safe-area-inset-top)) var(--e4) var(--e3);
+  border-bottom: 2px solid var(--noche);
+}
+
+.pedido-cabecera h2 {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.pedido-cuerpo {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--e4);
+  display: grid;
+  align-content: start;
+  gap: var(--e4);
+}
+
+.pedido-avisos {
+  display: grid;
+  gap: var(--e1);
+  padding: var(--e3);
+  border: 2px solid var(--noche);
+  background: var(--garabato);
+  font-size: .9375rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.pedido-enviado {
+  display: grid;
+  justify-items: start;
+  gap: var(--e1);
+  padding: var(--e3);
+  background: var(--noche);
+  color: var(--papel);
+  font-size: .9375rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.pedido-enviado__nuevo {
+  font-size: .875rem;
+  font-weight: 500;
+}
+
+.pedido-vacio {
+  display: grid;
+  justify-items: start;
+  gap: var(--e4);
+  padding-block: var(--e4);
+}
+
+.pedido-vacio__texto {
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+
+.pedido-lineas {
+  display: grid;
+  gap: var(--e3);
+  margin: 0 0 var(--e5);
+}
+
+.linea {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--e1) var(--e3);
+  padding-bottom: var(--e3);
+  border-bottom: 2px solid var(--noche);
+}
+
+.linea__nombre {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.linea__precio {
+  font-family: var(--anton);
+  font-size: 1.25rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.linea__detalle {
+  grid-column: 1 / -1;
+}
+
+.linea__controles {
+  grid-column: 1 / -1;
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: var(--e3);
+  margin-top: var(--e1);
+}
+
+.linea__cantidad {
+  min-width: 2ch;
+  text-align: center;
+  font-family: var(--anton);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.linea--simple {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  column-gap: var(--e2);
+}
+.linea--simple .linea__nombre {
+  grid-column: 1;
+  grid-row: 1;
+}
+.linea--simple .linea__controles {
+  grid-column: 2;
+  grid-row: 1;
+  gap: var(--e1);
+  margin-top: 0;
+}
+.linea--simple .linea__precio {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.pedido-form {
+  display: grid;
+  gap: var(--e4);
+  padding-bottom: var(--e2);
+}
+
+.pedido-grupo {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  gap: var(--e2);
+}
+
+.pedido-grupo legend {
+  padding: 0;
+  margin-bottom: var(--e2);
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.pedido-opciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e1);
+}
+
+.pedido-opcion {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e1);
+  min-height: 44px;
+  min-width: 0;
+  padding: var(--e2) 4px;
+  border: 2px solid var(--noche);
+  border-radius: 2px;
+  background: var(--papel);
+  color: var(--noche);
+  font-size: .9375rem;
+  line-height: 1.3;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Radios a marcador, iguales a los de la ficha: siguen siendo controles reales. */
+.pedido-opcion input[type='radio'] {
+  appearance: none;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  background: transparent center / 100% no-repeat;
+  border: 2px solid var(--noche);
+  border-radius: 52% 46% 55% 45% / 46% 54% 44% 56%;
+  cursor: inherit;
+}
+
+.pedido-opcion input[type='radio']:checked {
+  background-color: var(--corona);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230A0808'%3E%3Cpath d='M12 5c4-1 8 3 7 7s-4 8-8 6-7-4-5-8 3-4 6-5z'/%3E%3C/svg%3E");
+}
+
+.pedido-opcion:has(input:checked) {
+  background: var(--noche);
+  color: var(--papel);
+}
+
+.pedido-campo {
+  display: grid;
+  gap: var(--e2);
+}
+
+.pedido-campo label {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.pedido-campo input {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--e2) var(--e3);
+  border: 2px solid var(--noche);
+  border-radius: 2px;
+  background: var(--papel);
+  color: var(--noche);
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.pedido-aviso-delivery {
+  font-size: .9375rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.pedido-final {
+  display: grid;
+  justify-items: start;
+  gap: var(--e2);
+  margin-top: var(--e4);
+}
+
+.pedido-pie {
+  flex: none;
+  display: grid;
+  gap: var(--e1);
+  padding: var(--e2) var(--e4) calc(var(--e2) + env(safe-area-inset-bottom));
+  border-top: 2px solid var(--noche);
+  background: var(--papel);
+}
+
+.pedido-total {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px var(--e3);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.pedido-estado {
+  order: -1;
+  flex: 0 0 100%;
+  color: var(--rojo);
+  font-size: .875rem;
+  line-height: 1.3;
+}
+
+.pedido-total strong {
+  flex: none;
+  font-family: var(--anton);
+  font-weight: 400;
+  font-size: 1.375rem;
+  line-height: 1.1;
+}
+
+.pedido-falta {
+  font-size: .9375rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.pedido-enviar {
+  width: 100%;
+  min-height: 48px;
+  padding-block: 0;
+  text-decoration: none;
+}
+
+.pedido-enviar[aria-disabled="true"] {
+  background: var(--papel);
+  color: var(--noche);
+  border: 2px solid var(--noche);
+  cursor: not-allowed;
+}
+
+.pedido-enviar[aria-disabled="true"]:active {
+  transform: none;
+}
+
+.pedido-confirmacion {
+  font-weight: 500;
+}
+
+.pedido-borrar {
+  justify-self: start;
+  font-size: .875rem;
+  color: var(--noche);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pedido-opcion:not(:has(input:checked)):hover {
+    background: var(--garabato);
+  }
+  .pedido-enviar[aria-disabled="true"]:hover {
+    background: var(--papel);
+  }
+  .pedido-opcion input[type='radio']:hover:not(:checked) {
+    background-color: var(--corona);
+  }
+}
+
+@media (min-width: 900px) {
+  .pedido-cabecera {
+    padding: var(--e5) var(--e5) var(--e4);
+  }
+  .pedido-cuerpo {
+    padding: var(--e5);
+  }
+  .pedido-pie {
+    padding: var(--e3) var(--e5);
+  }
+}
+
+/* Copias decorativas de js/anim/compra.js: nunca reciben toques. */
+.vuelo,
+.vuelo-corona {
+  position: fixed;
+  z-index: 30;
+  pointer-events: none;
+}
+.vuelo { top: 0; left: 0; max-width: none; object-fit: contain; }
+.vuelo--punto { background: var(--corona); border: 2px solid var(--noche); border-radius: 50%; }
+/* La sombra va en el padre: la máscara del hijo la recortaría. */
+.vuelo-corona { filter: drop-shadow(1px 0 var(--noche)) drop-shadow(-1px 0 var(--noche)) drop-shadow(0 1px var(--noche)) drop-shadow(0 -1px var(--noche)); }
+.vuelo-corona > span {
+  display: block;
+  width: 56px;
+  height: 42px;
+  background: var(--corona);
+  -webkit-mask: url('../img/arte/corona.webp') center / contain no-repeat;
+  mask: url('../img/arte/corona.webp') center / contain no-repeat;
+}

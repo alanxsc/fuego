@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#0A0808">
+  <title>FUEGO · Smash burgers en Santa Cruz</title>
+  <meta name="description" content="FUEGO, Santa Cruz de la Sierra. Carta y pedido por WhatsApp.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_BO">
+  <meta property="og:title" content="FUEGO · Smash burgers en Santa Cruz">
+  <meta property="og:description" content="Te damos fuego. Mirá el drop de la semana y armá tu pedido.">
+  <!-- Con la dirección completa: WhatsApp no lee rutas relativas. Si la web cambia de dirección, cambiar estas dos. -->
+  <meta property="og:url" content="https://alanxsc.github.io/fuego/">
+  <meta property="og:image" content="https://alanxsc.github.io/fuego/img/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="icon" href="img/icono-64.png" type="image/png">
+  <link rel="apple-touch-icon" href="img/icono-180.png">
+  <link rel="preload" href="fuentes/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="datos/carta.json" as="fetch" crossorigin>
+  <link rel="preload" as="image" type="image/webp" href="img/pintura/drop-360.webp" imagesrcset="img/pintura/drop-360.webp 360w, img/pintura/drop-720.webp 720w" imagesizes="(min-width: 1024px) 392px, 204px" fetchpriority="high">
+  <link rel="modulepreload" href="js/portada.js">
+  <link rel="modulepreload" href="js/menu.js">
+  <link rel="modulepreload" href="js/ficha.js">
+  <link rel="modulepreload" href="js/panel-pedido.js">
+  <link rel="modulepreload" href="js/cierre.js">
+  <link rel="modulepreload" href="js/pedido.js">
+  <link rel="modulepreload" href="js/imagen.js">
+  <link rel="modulepreload" href="js/horario.js">
+  <link rel="modulepreload" href="js/mensaje.js">
+  <link rel="modulepreload" href="js/personajes.js">
+  <link rel="modulepreload" href="js/anim/motor.js">
+  <link rel="modulepreload" href="js/anim/portada.js">
+  <link rel="modulepreload" href="js/anim/menu.js">
+  <link rel="modulepreload" href="js/anim/compra.js">
+  <link rel="modulepreload" href="js/anim/cierre.js">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/portada.css">
+  <link rel="stylesheet" href="css/menu.css">
+  <link rel="stylesheet" href="css/ficha.css">
+  <link rel="stylesheet" href="css/pedido.css">
+  <link rel="stylesheet" href="css/cierre.css">
+  <link rel="stylesheet" href="css/personajes.css">
+  <link rel="stylesheet" href="css/anim.css">
+  <link rel="preload" href="vendor/gsap.min.js" as="script">
+  <link rel="preload" href="vendor/ScrollTrigger.min.js" as="script">
+  <script src="js/app.js" type="module"></script>
+</head>
+<body>
+  <header id="barra" data-barra>
+    <a data-inicio href="#barra" class="enlace">Inicio</a>
+    <nav data-nav-principal aria-label="Principal"></nav>
+    <button type="button" class="enlace" data-pedido-abrir>Pedido <span data-contador hidden></span></button>
+  </header>
+
+  <main>
+    <section id="portada" data-seccion="portada">
+      <h1 data-portada-fuego>FUEGO</h1>
+      <div data-drop-portada></div>
+      <div data-personajes-portada></div>
+      <button type="button" class="boton" data-pedir-drop>Pedir drop</button>
+      <button type="button" class="enlace" data-personalizar-drop>Personalizar</button>
+    </section>
+
+    <noscript>
+      <p>Para ver la carta y pedir hace falta JavaScript. Estamos en Tercer Anillo Interno, Edificio Macororó Once (11), planta baja, frente al Oncológico. Santa Cruz de la Sierra.</p>
+      <p><a class="enlace" href="https://www.instagram.com/tedamosfuego">Instagram @tedamosfuego</a></p>
+    </noscript>
+
+    <section id="franja" data-seccion="franja">
+      <p data-estado-local></p>
+    </section>
+
+    <section id="menu" class="sobre-papel" data-seccion="menu">
+      <h2>ESTO NO ES UN MENÚ</h2>
+      <nav data-categorias aria-label="Categorías"></nav>
+      <div data-salas></div>
+    </section>
+
+    <dialog id="ficha" class="sobre-papel" data-ficha aria-labelledby="ficha-titulo"></dialog>
+    <dialog id="pedido" class="sobre-papel" data-panel-pedido aria-labelledby="pedido-titulo"></dialog>
+
+    <section id="la-sala" data-seccion="sala"></section>
+    <section id="archivo" data-seccion="archivo"></section>
+  </main>
+
+  <footer id="pie" data-seccion="pie"></footer>
+</body>
+</html>

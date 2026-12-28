@@ -1,0 +1,90 @@
+{
+  "perezoso": {
+    "portada": {
+      "archivos": {
+        "110": "perezoso-portada-110.webp",
+        "240": "perezoso-portada-240.webp"
+      },
+      "cuadros": 10,
+      "ancho": 205,
+      "alto": 240,
+      "fps": 8
+    },
+    "menu": {
+      "archivos": {
+        "110": "perezoso-menu-110.webp",
+        "240": "perezoso-menu-240.webp"
+      },
+      "cuadros": 8,
+      "ancho": 199,
+      "alto": 240,
+      "fps": 8
+    }
+  },
+  "peta": {
+    "portada": {
+      "archivos": {
+        "110": "peta-portada-110.webp",
+        "240": "peta-portada-240.webp"
+      },
+      "cuadros": 10,
+      "ancho": 185,
+      "alto": 240,
+      "fps": 8
+    },
+    "menu": {
+      "archivos": {
+        "110": "peta-menu-110.webp",
+        "240": "peta-menu-240.webp"
+      },
+      "cuadros": 8,
+      "ancho": 185,
+      "alto": 240,
+      "fps": 8
+    }
+  },
+  "jucumari": {
+    "portada": {
+      "archivos": {
+        "110": "jucumari-portada-110.webp",
+        "240": "jucumari-portada-240.webp"
+      },
+      "cuadros": 10,
+      "ancho": 213,
+      "alto": 240,
+      "fps": 8
+    },
+    "menu": {
+      "archivos": {
+        "110": "jucumari-menu-110.webp",
+        "240": "jucumari-menu-240.webp"
+      },
+      "cuadros": 8,
+      "ancho": 240,
+      "alto": 240,
+      "fps": 8
+    }
+  },
+  "titi": {
+    "portada": {
+      "archivos": {
+        "110": "titi-portada-110.webp",
+        "240": "titi-portada-240.webp"
+      },
+      "cuadros": 10,
+      "ancho": 197,
+      "alto": 240,
+      "fps": 8
+    },
+    "menu": {
+      "archivos": {
+        "110": "titi-menu-110.webp",
+        "240": "titi-menu-240.webp"
+      },
+      "cuadros": 8,
+      "ancho": 229,
+      "alto": 240,
+      "fps": 8
+    }
+  }
+}

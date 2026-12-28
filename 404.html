@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#0A0808">
+  <title>404 · FUEGO</title>
+  <style>body { background: #0A0808; color: #F7F7EB; font-family: sans-serif; text-align: center; } a { color: inherit; }</style>
+</head>
+<body class="sobre-noche">
+  <main class="error-404">
+    <h1>404</h1>
+    <div class="vacio" data-vacio="error">
+      <div class="vacio__rex" data-jean-rex="error" aria-hidden="true"></div>
+      <p class="vacio__texto">Por acá no hay nada para comer.</p>
+    </div>
+    <a href="./" class="boton" data-volver>Volver a la portada</a>
+  </main>
+  <script>
+    // La página se sirve en cualquier ruta y el sitio puede estar en una subcarpeta:
+    // la raíz es la carpeta más honda desde la que carga css/base.css.
+    (function probar(carpetas) {
+      var raiz = carpetas.join('/') + '/';
+      function agregar(rel, ruta) {
+        var enlace = document.createElement('link');
+        enlace.rel = rel;
+        enlace.href = raiz + ruta;
+        return document.head.appendChild(enlace);
+      }
+      var base = agregar('stylesheet', 'css/base.css');
+      base.onload = function () {
+        agregar('stylesheet', 'css/cierre.css');
+        agregar('icon', 'img/icono-64.png');
+        // En la propia carpeta del sitio alcanza con el ./ de origen.
+        if (carpetas.join('/') + '/' !== location.pathname.replace(/[^/]*$/, '')) document.querySelector('[data-volver]').href = raiz;
+      };
+      base.onerror = function () {
+        base.remove();
+        if (carpetas.length > 1) probar(carpetas.slice(0, -1));
+      };
+    })(location.pathname.split('/').slice(0, -1));
+  </script>
+</body>
+</html>

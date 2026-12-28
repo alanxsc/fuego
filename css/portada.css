@@ -1,0 +1,281 @@
+/* Portada: pared de galería de noche con una sola cosa iluminada. */
+
+/* La pared empieza detrás de la barra y termina en la franja. */
+body {
+  background-image: url('../img/arte/pared.webp');
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: auto 700px;
+}
+
+.barra {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  padding: 0 var(--margen);
+}
+.barra__marca { display: grid; place-items: center; width: 44px; height: 44px; color: var(--corona); }
+.barra__corona { display: block; width: 40px; height: 32px; }
+.barra__nav { display: none; }
+.barra__pedido { gap: var(--e2); margin-left: auto; font-weight: 600; justify-content: flex-end; }
+.barra__pedido [data-contador] {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  background: var(--papel);
+  color: var(--noche);
+  border-radius: 12px 9px 13px 10px;
+  font-size: .875rem;
+  line-height: 1;
+}
+
+.portada .garabato, .barra .garabato {
+  -webkit-mask: var(--dibujo) center / contain no-repeat;
+  mask: var(--dibujo) center / contain no-repeat;
+  background: currentColor;
+}
+.barra__corona { --dibujo: url('../img/arte/corona.webp'); }
+
+.portada {
+  --letra: clamp(143px, 39.8vw, 567px);
+  --burger: clamp(204px, 52.3vw, 360px);
+  --cima: calc(var(--letra) * .747);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 48px auto auto;
+  padding: 12px var(--margen) 16px;
+  overflow-x: clip;
+}
+
+.portada__drop {
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--e3);
+  height: 48px;
+  min-width: 0;
+}
+.portada__sticker { flex: none; padding: 6px var(--e2) 9px; }
+.portada__rotulo { flex: 1; min-width: 0; height: 48px; display: flex; align-items: center; }
+.portada__nombre { width: 100%; font-size: min(2.5rem, 11.2vw); line-height: 1.12; text-transform: uppercase; }
+.portada__edicion { display: none; }
+
+.portada__fuego, .portada__escenario { grid-row: 2; grid-column: 1; margin-top: 16px; }
+.portada__fuego {
+  position: relative;
+  z-index: 2;
+  align-self: start;
+  justify-self: center;
+  font-size: var(--letra);
+  line-height: 1;
+  white-space: nowrap;
+}
+/* Sin z-index propio: el halo queda detrás de las letras y la burger delante. */
+.portada__escenario { position: relative; height: calc(var(--cima) + var(--burger)); }
+
+.portada__halo {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: calc(var(--cima) + var(--burger) / 2);
+  width: calc(var(--burger) * 1.9);
+  height: calc(var(--burger) * 1.7);
+  translate: -50% -50%;
+  background: radial-gradient(closest-side, var(--halo, var(--brasa)) 35%, transparent);
+  pointer-events: none;
+}
+.portada__brasas { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+
+.portada__burger {
+  position: absolute;
+  z-index: 3;
+  top: var(--cima);
+  left: calc(50% - var(--burger) / 2);
+  width: var(--burger);
+  height: var(--burger);
+}
+.portada__burger .imagen, .portada__burger img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.portada__burger .imagen__respaldo { display: none; }
+.portada__burger .imagen--sin-foto .imagen__respaldo {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: var(--e6);
+  background: var(--papel);
+  color: var(--noche);
+  border-radius: 46% 54% 49% 51% / 55% 48% 52% 45%;
+  font: 400 1.5rem/1.1 var(--anton);
+  text-align: center;
+}
+
+/* Celular: las notas van en las dos columnas libres, debajo de las letras. */
+.portada__flecha {
+  position: absolute;
+  z-index: 4;
+  top: calc(var(--letra) * .98);
+  width: calc(50% - var(--burger) / 2 + 4px);
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+}
+.portada__flecha .pintada { font-size: min(1.125rem, 5.1vw); line-height: 1.05; }
+.portada__flecha[data-lado="izq"] { left: -4px; align-items: flex-start; }
+.portada__flecha[data-lado="der"] { right: -4px; align-items: flex-end; text-align: right; }
+.portada__flecha--3 { display: none; }
+.portada__trazo { display: block; width: 48px; height: 26px; margin-top: 2px; }
+.portada__trazo--derecha { --dibujo: url('../img/arte/flecha-derecha.webp'); align-self: flex-end; rotate: 14deg; }
+.portada__trazo--izquierda { --dibujo: url('../img/arte/flecha-izquierda.webp'); align-self: flex-start; rotate: -14deg; }
+
+.portada__personaje {
+  position: absolute;
+  z-index: 4;
+  bottom: 0;
+  width: min(88px, calc(50vw - var(--burger) / 2 - 2px));
+  aspect-ratio: 4 / 5;
+  pointer-events: none;
+}
+.portada__personaje--perezoso { left: calc(-1 * var(--margen)); }
+.portada__personaje--jucumari { right: calc(-1 * var(--margen)); }
+.portada__personaje--peta, .portada__personaje--titi { display: none; }
+.portada__globo { position: absolute; z-index: 5; left: 0; top: calc(var(--letra) * 1.2); }
+
+.portada__acciones {
+  grid-row: 3;
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+.portada__cta { width: 100%; font-size: 1.5rem; }
+.portada__personalizar { justify-content: center; min-height: 44px; font-weight: 600; }
+
+.franja {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e2);
+  height: 36px;
+  padding: 0 var(--margen) 2px;
+  background: var(--papel);
+  color: var(--noche);
+}
+.franja__rasgado { position: absolute; left: 0; right: 0; top: -19px; height: 20px; pointer-events: none; }
+.franja__punto { flex: none; width: 10px; height: 10px; background: currentColor; border-radius: 6px 4px 5px 4px; }
+.franja__texto { font-size: .875rem; font-weight: 500; line-height: 18px; }
+.franja[data-abierto="false"] { color: var(--rojo); }
+
+@media (min-width: 1024px) {
+  body { background-size: 100% 940px; }
+  .barra { height: 72px; padding-top: 8px; justify-content: flex-end; gap: var(--e6); }
+  .barra__marca { position: absolute; left: var(--margen); top: 18px; }
+  .barra__nav { display: flex; gap: var(--e6); }
+  .barra__nav .enlace, .barra__pedido { text-decoration: none; }
+  .barra__pedido { margin-left: 0; }
+  .barra__nav .enlace:hover, .barra__pedido:hover { text-decoration: underline; }
+
+  .portada {
+    --burger: min(392px, 30vw);
+    --cima: calc(var(--letra) * .602);
+    grid-template-rows: 0 auto auto;
+    min-height: 828px;
+    padding: 0 var(--margen) 20px;
+    align-content: start;
+  }
+  /* El nombre del drop sube a la fila de la barra. */
+  .portada__drop {
+    position: absolute;
+    z-index: 21;
+    top: -62px;
+    left: calc(var(--margen) + 64px);
+    right: max(340px, 14.5rem);
+    height: 72px;
+    gap: var(--e4);
+    container-type: inline-size;
+  }
+  .portada__rotulo { flex: 0 1 auto; height: 72px; }
+  /* Los topes en vw solo actúan con el texto del navegador agrandado: esta fila no puede crecer. */
+  .portada__nombre { font-size: min(4rem, 6.25vw, 14cqw); line-height: 1.04; }
+  .portada__edicion { display: block; flex: none; max-width: 14ch; font-size: min(1.0625rem, 1.7vw); line-height: 1.25; }
+  .portada__rotulo { width: max-content; max-width: calc(100% - 240px); }
+  /* Con el texto agrandado no hay lugar para las dos cosas: queda el nombre. */
+  @container (width < 28rem) {
+    .portada__edicion { display: none; }
+    .portada__rotulo { max-width: none; }
+  }
+
+  .portada__fuego, .portada__escenario { margin-top: 0; }
+
+  .portada__flecha { width: max-content; flex-direction: row; align-items: center; gap: var(--e2); }
+  .portada__flecha[data-lado="der"] { flex-direction: row-reverse; }
+  .portada__flecha[data-lado] { align-items: center; }
+  /* Sobre las letras de papel, la nota va en una tira de cinta negra. */
+  .portada__flecha .pintada {
+    padding: var(--e2) var(--e3) 6px;
+    background: var(--noche);
+    border-radius: 9px 3px 11px 2px / 3px 10px 2px 9px;
+    font-size: min(1.5rem, 2.4vw);
+    white-space: nowrap;
+    rotate: -3deg;
+  }
+  .portada__flecha[data-lado="der"] .pintada { rotate: 2deg; }
+  .portada__trazo { width: 64px; height: 40px; margin: 0; flex: none; align-self: center; }
+  /* El contorno va en el contenedor porque la máscara recortaría el filtro del trazo. */
+  .portada__flecha { filter: drop-shadow(2px 2px 0 var(--noche)) drop-shadow(-2px -2px 0 var(--noche)); }
+  .portada__flecha[data-lado="izq"] { left: auto; right: calc(50% + var(--burger) / 2 - 8px); text-align: right; }
+  .portada__flecha[data-lado="der"] { right: auto; left: calc(50% + var(--burger) / 2 - 8px); text-align: left; }
+  .portada__flecha--1 { top: calc(var(--cima) + 4px); }
+  .portada__flecha--2 { top: calc(var(--cima) + 52px); }
+  .portada__flecha--3 { display: flex; top: calc(var(--cima) + 100px); }
+
+  .portada__personaje { width: min(200px, calc((100vw - var(--burger)) / 4 - 24px - var(--margen) / 2)); aspect-ratio: 5 / 6; }
+  .portada__personaje--peta, .portada__personaje--titi { display: block; }
+  .portada__personaje--perezoso { left: 0; }
+  .portada__personaje--peta { left: min(210px, calc((100vw - var(--burger)) / 4 - 12px - var(--margen) / 2)); }
+  .portada__personaje--titi { right: min(210px, calc((100vw - var(--burger)) / 4 - 12px - var(--margen) / 2)); }
+  .portada__personaje--jucumari { right: 0; }
+  .portada__globo { top: auto; bottom: 132px; font-size: 20px; }
+
+  .portada__acciones { flex-direction: row; justify-content: center; gap: var(--e5); margin-top: 16px; }
+  /* El enlace cuelga a la derecha para que el botón quede centrado bajo la burger. */
+  .portada__cta { width: 340px; }
+  .portada__personalizar { position: absolute; left: calc(50% + 170px + var(--e5)); top: 6px; }
+  .franja { height: 40px; }
+  .franja__rasgado { top: -23px; height: 24px; }
+}
+
+/* Notebooks bajas: letras y burger se miden por el alto para que el botón quede a la vista. */
+@media (min-width: 1024px) and (max-height: 880px) {
+  .portada {
+    --letra: min(39.8vw, 567px, 62svh);
+    --burger: min(392px, 30vw, 40svh);
+    min-height: 0;
+    padding-bottom: 28px;
+  }
+  /* Con poco alto, los animales se achican para no tapar las notas; la tercera no entra. */
+  .portada__personaje { width: min(200px, 21svh, calc((100vw - var(--burger)) / 4 - 24px - var(--margen) / 2)); }
+  .portada__flecha--3 { display: none; }
+}
+
+/* Sin carta (js/app.js). */
+#portada:has(.sin-carta) { padding: var(--e4) var(--margen) var(--e7); text-align: center; }
+.sin-carta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--e4);
+  padding: var(--e5) 0;
+  text-align: center;
+}
+.sin-carta__titulo { font-family: var(--anton); font-size: 1.5rem; }
